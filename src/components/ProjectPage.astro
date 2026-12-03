@@ -19,6 +19,7 @@ const all = await getProjects(lang);
 const next = all[(all.findIndex((p) => p.slug === project.slug) + 1) % all.length];
 const other: Lang = lang === 'es' ? 'en' : 'es';
 const [cover, ...gallery] = d.shots;
+const links = d.links ?? (d.link ? [d.link] : []);
 ---
 
 <Base
@@ -52,10 +53,12 @@ const [cover, ...gallery] = d.shots;
             <dd class="display big">{d.outcome.value}</dd>
           </div>
         )}
-        {d.link && (
+        {links.length > 0 && (
           <div>
             <dt>{t.project.link}</dt>
-            <dd><a href={d.link.href} target="_blank" rel="noopener">{d.link.label} ↗</a></dd>
+            {links.map((l) => (
+              <dd><a href={l.href} target="_blank" rel="noopener">{l.label} ↗</a></dd>
+            ))}
           </div>
         )}
       </dl>
@@ -148,6 +151,9 @@ const [cover, ...gallery] = d.shots;
   .facts dd {
     margin: 0;
     font-size: 0.975rem;
+  }
+  .facts dd + dd {
+    margin-top: 0.35rem;
   }
   .facts .big {
     font-size: 2.6rem;

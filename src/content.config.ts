@@ -17,6 +17,8 @@ const projects = defineCollection({
     stack: z.array(z.string()),
     outcome: z.object({ value: z.string(), label: z.string() }).optional(),
     link: z.object({ href: z.string(), label: z.string() }).optional(),
+    // Several links (e.g. Marketplace, Open VSX, repository); shown instead of `link`.
+    links: z.array(z.object({ href: z.string(), label: z.string() })).optional(),
     // Screenshot slots: `src` is a path under src/assets/shots/ without extension.
     // The first one is the cover used on the home page.
     shots: z.array(z.object({ src: z.string(), label: z.string() })),

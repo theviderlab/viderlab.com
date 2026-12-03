@@ -32,6 +32,7 @@ Drop a file at the path shown in the placeholder (any of `.webp`, `.png`, `.jpg`
 | `landmark-detection/cover` | 16:9 home, 16:10 page | Landmark Detection |
 | `zobik/cover` | 16:9 home, 16:10 page | Zobik |
 | `tailored-cv/cover`, `tailored-cv/questions`, `tailored-cv/prep` | 16:9 home, 16:10 page | tailored-cv (use the fictional `workspace.example` profile, never real data) |
+| `projects-monitor/cover`, `projects-monitor/time-report` | 16:9 home, 16:10 page | Projects Monitor (images from the extension's README, demo data) |
 
 Images are cropped to the slot (`object-fit: cover`), so export screenshots at roughly that ratio, ~1600 px wide.
 
